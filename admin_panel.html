@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель — Фортуняшки</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background: #FDF8F2; color: #6B4F3C; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+        
+        header { background: #FDF8F2; box-shadow: 0 2px 20px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; }
+        header .container { display: flex; justify-content: space-between; align-items: center; padding: 15px 32px; }
+        .logo { display: flex; align-items: center; gap: 10px; }
+        .logo span { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: #C49A6C; }
+        nav { display: flex; gap: 32px; }
+        nav a { text-decoration: none; color: #6B4F3C; font-weight: 500; transition: color 0.3s; }
+        nav a:hover, nav a.active { color: #C49A6C; }
+        .header-actions { display: flex; gap: 20px; align-items: center; }
+        .cart-icon, .profile-icon { text-decoration: none; font-size: 24px; color: #6B4F3C; }
+        .mobile-menu-btn { display: none; background: none; border: none; font-size: 28px; cursor: pointer; }
+        
+        .admin-header { background: linear-gradient(135deg, #3E2E23 0%, #6B4F3C 100%); color: white; padding: 40px 0; margin-bottom: 40px; }
+        .admin-header h1 { color: white; margin-bottom: 10px; font-size: 36px; }
+        
+        .admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 40px; }
+        .stat-card { background: white; padding: 25px; border-radius: 16px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .stat-number { font-size: 36px; font-weight: 700; color: #C49A6C; }
+        .stat-label { color: #6B4F3C; margin-top: 10px; }
+        
+        .admin-tabs { display: flex; gap: 10px; margin-bottom: 30px; border-bottom: 2px solid #E5D3B0; padding-bottom: 10px; flex-wrap: wrap; }
+        .admin-tab { padding: 10px 25px; background: none; border: none; cursor: pointer; font-weight: 500; color: #6B4F3C; transition: all 0.3s; border-radius: 8px; }
+        .admin-tab.active { background: #C49A6C; color: white; }
+        .admin-tab-content { display: none; }
+        .admin-tab-content.active { display: block; }
+        
+        .admin-section { background: white; border-radius: 16px; padding: 30px; margin-bottom: 40px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .admin-section h3 { margin-bottom: 25px; padding-bottom: 10px; border-bottom: 2px solid #E5D3B0; }
+        
+        .admin-form input, .admin-form textarea, .admin-form select { width: 100%; padding: 12px; border: 1px solid #E5D3B0; border-radius: 8px; margin-bottom: 15px; font-family: 'Montserrat', sans-serif; }
+        .btn-primary { background: #C49A6C; color: white; border: none; padding: 12px 28px; border-radius: 8px; cursor: pointer; font-size: 16px; font-weight: 500; transition: all 0.3s; }
+        .btn-primary:hover { background: #B88A5A; transform: translateY(-2px); }
+        .btn-delete { background: #dc3545; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; }
+        .btn-approve { background: #4CAF50; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; margin-right: 8px; }
+        
+        .admin-product-card, .admin-review-card { background: #FDF8F2; border: 1px solid #E5D3B0; border-radius: 12px; padding: 20px; margin-bottom: 15px; }
+        .admin-product-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+        .admin-product-name { font-size: 18px; font-weight: 600; color: #3E2E23; }
+        .admin-product-price { color: #C49A6C; font-weight: 700; }
+        .admin-product-stock { font-size: 14px; color: #4CAF50; margin: 10px 0; }
+        .admin-products-list, .admin-reviews-list { display: flex; flex-direction: column; gap: 15px; }
+        
+        .login-required { text-align: center; padding: 60px; background: white; border-radius: 20px; max-width: 500px; margin: 0 auto; }
+        .login-required h3 { margin-bottom: 20px; }
+        
+        footer { background: #3E2E23; color: #E5D3B0; padding: 30px 0; text-align: center; margin-top: 60px; }
+        
+        @media (max-width: 768px) {
+            .container { padding: 0 16px; }
+            nav { display: none; position: absolute; top: 70px; left: 0; right: 0; background: #FDF8F2; flex-direction: column; padding: 20px; }
+            nav.active { display: flex; }
+            .mobile-menu-btn { display: block; }
+            .admin-tabs { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo"><span>🍪 Фортуняшки</span></div>
+            <nav>
+                <a href="index.html">Главная</a>
+                <a href="catalog.php">Наборы</a>
+                <a href="index.html#about">О нас</a>
+                <a href="index.html#reviews">Отзывы</a>
+                <a href="index.html#contacts">Контакты</a>
+                <a href="admin_panel.html" class="active">Админ</a>
+            </nav>
+            <div class="header-actions">
+                <a href="cart.html" class="cart-icon">🛒<span id="cartCount">0</span></a>
+                <a href="profile.html" class="profile-icon" id="profileLink">👤</a>
+                <button class="mobile-menu-btn">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="admin-header">
+            <div class="container">
+                <h1>👑 Админ-панель</h1>
+                <p>Управление интернет-магазином "Фортуняшки"</p>
+            </div>
+        </div>
+
+        <div class="container">
+            <div id="loginRequired" class="login-required" style="display:none">
+                <h3>🔐 Вход в админ-панель</h3>
+                <p>Для входа используйте данные администратора:</p>
+                <p><strong>📧 Email: admin@fortunyashki.ru</strong><br>
+                <strong>🔑 Пароль: admin123</strong></p>
+                <button class="btn-primary" onclick="showAuthModal()" style="margin-top:20px">Войти</button>
+            </div>
+
+            <div id="adminContent" style="display:none">
+                <div class="admin-stats" id="statsPanel">
+                    <div class="stat-card"><div class="stat-number" id="totalProducts">0</div><div class="stat-label">Всего товаров</div></div>
+                    <div class="stat-card"><div class="stat-number" id="totalReviews">0</div><div class="stat-label">Всего отзывов</div></div>
+                    <div class="stat-card"><div class="stat-number" id="pendingReviews">0</div><div class="stat-label">На модерации</div></div>
+                </div>
+
+                <div class="admin-tabs">
+                    <button class="admin-tab active" data-tab="products">📦 Товары</button>
+                    <button class="admin-tab" data-tab="add-product">➕ Добавить товар</button>
+                    <button class="admin-tab" data-tab="reviews">📝 Отзывы</button>
+                </div>
+
+                <div id="productsTab" class="admin-tab-content active">
+                    <div class="admin-section"><h3>Управление товарами</h3><div id="adminProducts" class="admin-products-list"></div></div>
+                </div>
+
+                <div id="addProductTab" class="admin-tab-content">
+                    <div class="admin-section">
+                        <h3>➕ Добавить новый товар</h3>
+                        <form id="addProductForm" class="admin-form">
+                            <input type="text" id="productName" placeholder="Название товара" required>
+                            <textarea id="productDesc" placeholder="Описание" rows="3" required></textarea>
+                            <input type="number" id="productPrice" placeholder="Цена в рублях" required>
+                            <input type="text" id="productImage" placeholder="Путь к картинке (assets/images/название.jpg)" value="assets/images/default.jpg">
+                            <input type="number" id="productStock" placeholder="Количество в наличии" value="50">
+                            <input type="text" id="productFortune" placeholder="Предсказание" value="Пусть удача будет с вами!">
+                            <button type="submit" class="btn-primary">➕ Добавить товар</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div id="reviewsTab" class="admin-tab-content">
+                    <div class="admin-section"><h3>Модерация отзывов</h3><div id="adminReviews" class="admin-reviews-list"></div></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container"><p>© 2026 Фортуняшки. «Съел печенье — поймал везение»</p></div>
+    </footer>
+
+    <script src="assets/js/common.js"></script>
+    <script>
+        let allProducts = [], allReviews = [];
+
+        async function loadAdminProducts() {
+            const container = document.getElementById('adminProducts');
+            if (!container) return;
+            container.innerHTML = '<div>📦 Загрузка товаров...</div>';
+            const result = await apiRequest('admin_products');
+            if (result.success && result.products) {
+                allProducts = result.products;
+                document.getElementById('totalProducts').textContent = allProducts.length;
+                container.innerHTML = allProducts.map(p => `
+                    <div class="admin-product-card">
+                        <div class="admin-product-header">
+                            <span class="admin-product-name">🍪 ${escapeHtml(p.name)}</span>
+                            <span class="admin-product-price">${p.price.toLocaleString()} ₽</span>
+                        </div>
+                        <div>${escapeHtml(p.description.substring(0, 100))}...</div>
+                        <div class="admin-product-stock">📦 В наличии: ${p.stock} шт.</div>
+                        <div>🔮 ${escapeHtml(p.fortune || 'Пусть удача будет с вами!')}</div>
+                        <div>🖼️ ${p.image || 'assets/images/default.jpg'}</div>
+                        <button class="btn-delete" onclick="deleteProduct(${p.id})" style="margin-top:10px">🗑️ Удалить</button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        async function deleteProduct(id) {
+            if (!confirm('Удалить этот товар?')) return;
+            const result = await apiRequest(`admin_delete_product&id=${id}`, 'DELETE');
+            if (result.success) { showNotification('Товар удалён'); loadAdminProducts(); if(typeof loadCatalogProducts === 'function') loadCatalogProducts(); }
+        }
+
+        async function loadAdminReviews() {
+            const container = document.getElementById('adminReviews');
+            if (!container) return;
+            container.innerHTML = '<div>📝 Загрузка отзывов...</div>';
+            const result = await apiRequest('admin_reviews');
+            if (result.success && result.reviews) {
+                allReviews = result.reviews;
+                const approvedCount = allReviews.filter(r => r.approved == 1).length;
+                const pendingCount = allReviews.filter(r => r.approved == 0).length;
+                document.getElementById('totalReviews').textContent = allReviews.length;
+                document.getElementById('pendingReviews').textContent = pendingCount;
+                if (allReviews.length === 0) { container.innerHTML = '<p>Нет отзывов</p>'; return; }
+                container.innerHTML = allReviews.map(r => `
+                    <div class="admin-review-card">
+                        <div><strong>${escapeHtml(r.name)}</strong> ${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div>
+                        <div>${escapeHtml(r.comment)}</div>
+                        <div>📅 ${new Date(r.created_at).toLocaleString()}</div>
+                        <div>${r.approved ? '✅ Одобрен' : '⏳ На модерации'}</div>
+                        <div style="margin-top:10px">
+                            ${!r.approved ? `<button class="btn-approve" onclick="approveReview(${r.id})">Одобрить</button>` : ''}
+                            <button class="btn-delete" onclick="deleteReview(${r.id})">Удалить</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        async function approveReview(id) { const result = await apiRequest('approve_review', 'POST', { review_id: id }); if(result.success) { showNotification('Отзыв одобрен'); loadAdminReviews(); if(typeof loadReviews === 'function') loadReviews(); } }
+        async function deleteReview(id) { if(!confirm('Удалить отзыв?')) return; const result = await apiRequest(`delete_review&id=${id}`, 'DELETE'); if(result.success) { showNotification('Отзыв удалён'); loadAdminReviews(); if(typeof loadReviews === 'function') loadReviews(); } }
+
+        async function addProduct(e) {
+            e.preventDefault();
+            const productData = {
+                name: document.getElementById('productName').value,
+                description: document.getElementById('productDesc').value,
+                price: parseFloat(document.getElementById('productPrice').value),
+                image: document.getElementById('productImage').value,
+                stock: parseInt(document.getElementById('productStock').value),
+                fortune: document.getElementById('productFortune').value
+            };
+            if (!productData.name || !productData.description || !productData.price) { showNotification('Заполните все поля', 'error'); return; }
+            const result = await apiRequest('admin_add_product', 'POST', productData);
+            if (result.success) { showNotification('Товар добавлен!'); document.getElementById('addProductForm').reset(); loadAdminProducts(); if(typeof loadCatalogProducts === 'function') loadCatalogProducts(); }
+            else showNotification('Ошибка', 'error');
+        }
+
+        document.querySelectorAll('.admin-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                const tabId = tab.dataset.tab;
+                document.querySelectorAll('.admin-tab-content').forEach(c => c.classList.remove('active'));
+                if (tabId === 'products') document.getElementById('productsTab').classList.add('active');
+                if (tabId === 'add-product') document.getElementById('addProductTab').classList.add('active');
+                if (tabId === 'reviews') document.getElementById('reviewsTab').classList.add('active');
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            await checkAuth();
+            if (currentUser && currentUser.role === 'admin') {
+                document.getElementById('loginRequired').style.display = 'none';
+                document.getElementById('adminContent').style.display = 'block';
+                loadAdminProducts();
+                loadAdminReviews();
+                document.getElementById('addProductForm').addEventListener('submit', addProduct);
+            } else if (currentUser) {
+                document.getElementById('loginRequired').style.display = 'block';
+                document.getElementById('adminContent').style.display = 'none';
+                document.getElementById('loginRequired').innerHTML = `<h3>⛔ Доступ запрещён</h3><p>У вас нет прав администратора</p><button class="btn-primary" onclick="location.href='index.html'">На главную</button>`;
+            } else {
+                document.getElementById('loginRequired').style.display = 'block';
+                document.getElementById('adminContent').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

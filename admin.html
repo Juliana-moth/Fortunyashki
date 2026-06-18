@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель — Фортуняшки</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/admin.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo"><img src="assets/images/logo.svg" alt="Фортуняшки" onerror="this.src='https://via.placeholder.com/60x60?text=🍪'"><span>Фортуняшки</span></div>
+            <nav><a href="index.html">Главная</a><a href="catalog.php">Наборы</a><a href="index.html#about">О нас</a><a href="index.html#reviews">Отзывы</a><a href="index.html#contacts">Контакты</a><a href="admin.html" class="admin-link">Админ</a></nav>
+            <div class="header-actions"><a href="cart.html" class="cart-icon">🛒<span id="cartCount">0</span></a><a href="profile.html" class="profile-icon" id="profileLink">👤</a><button class="mobile-menu-btn">☰</button></div>
+        </div>
+    </header>
+
+    <main class="admin-page"><div class="container"><h2>Админ-панель</h2>
+        
+        <div id="adminInfo" style="background:#E5D3B0;padding:15px;border-radius:12px;margin-bottom:30px;text-align:center">
+            <span id="adminName"></span> | <span id="adminEmail"></span>
+        </div>
+        
+        <div id="loginRequired" style="display:none;text-align:center;padding:60px;background:white;border-radius:20px">
+            <h3>🔐 Требуется вход</h3>
+            <p>Пожалуйста, войдите как администратор</p>
+            <button class="btn-primary" onclick="showAuthModal()">Войти в админку</button>
+        </div>
+        
+        <div id="adminContent" style="display:none">
+            <div class="admin-section"><h3>📝 Модерация отзывов</h3><div id="adminReviews" class="admin-reviews-grid"></div></div>
+            <div class="admin-section"><h3>➕ Добавить новый товар</h3>
+                <form id="addProductForm" class="admin-form">
+                    <input type="text" id="productName" placeholder="Название" required>
+                    <textarea id="productDesc" placeholder="Описание" rows="3" required></textarea>
+                    <input type="number" id="productPrice" placeholder="Цена" required>
+                    <input type="text" id="productImage" placeholder="Путь к картинке (assets/images/название.jpg)" value="assets/images/default.jpg">
+                    <input type="number" id="productStock" placeholder="Количество" value="50">
+                    <input type="text" id="productFortune" placeholder="Предсказание" value="Пусть удача будет с вами!">
+                    <button type="submit" class="btn-primary">➕ Добавить товар</button>
+                </form>
+            </div>
+            <div class="admin-section"><h3>📦 Управление товарами</h3><div id="adminProducts" class="admin-products-grid"></div></div>
+        </div>
+        
+        <div id="notAdminContent" style="display:none;text-align:center;padding:60px"><h3>⛔ Доступ запрещён</h3><p>Только для администраторов</p><button class="btn-primary" onclick="location.href='index.html'">На главную</button></div>
+    </div></main>
+
+    <footer><div class="container"><div class="footer-content"><div class="footer-logo"><span>Фортуняшки</span><p>Печенье с предсказаниями</p></div><div class="footer-links"><a href="index.html">Главная</a><a href="catalog.php">Каталог</a></div></div><div class="footer-bottom"><p>© 2026 Фортуняшки</p></div></div></footer>
+
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/admin.js"></script>
+</body>
+</html>

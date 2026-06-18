@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Фортуняшки — печенье с предсказаниями</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600&family=Bad+Script&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="assets/images/logo.svg" alt="Фортуняшки" onerror="this.src='https://via.placeholder.com/60x60?text=🍪'">
+                <span>🍪 Фортуняшки</span>
+            </div>
+            <nav>
+                <a href="index.html" class="active">Главная</a>
+                <a href="catalog.php">Наборы</a>
+                <a href="#about">О нас</a>
+                <a href="#reviews">Отзывы</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+            <div class="header-actions">
+                <a href="cart.html" class="cart-icon">🛒<span id="cartCount">0</span></a>
+                <a href="profile.html" class="profile-icon" id="profileLink">👤</a>
+                <button class="mobile-menu-btn">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Печенье с предсказаниями<br><span class="accent">Фортуняшки</span></h1>
+                <p class="hero-subtitle">Сладкие моменты с каплей магии внутри</p>
+                <div class="hero-features">
+                    <div class="feature"><span class="feature-icon">🍪</span><span>Авторский рецепт — хрустящее и ароматное печенье ручной работы</span></div>
+                    <div class="feature"><span class="feature-icon">🔮</span><span>Добрые предсказания в каждом печенье — послание для вас</span></div>
+                    <div class="feature"><span class="feature-icon">🎁</span><span>Красиво и с любовью — каждый набор бережно упакован</span></div>
+                </div>
+                <button class="btn-primary" onclick="location.href='catalog.php'">Выбрать набор →</button>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <div class="container">
+                <h2>Почему выбирают Фортуняшки?</h2>
+                <div class="about-grid">
+                    <div class="about-card"><div class="about-icon">🌾</div><h3>Натуральные ингредиенты</h3><p>Только качественные продукты без искусственных добавок</p></div>
+                    <div class="about-card"><div class="about-icon">🤲</div><h3>Ручная работа</h3><p>Каждое печенье создано с душой и любовью</p></div>
+                    <div class="about-card"><div class="about-icon">✨</div><h3>Уникальные предсказания</h3><p>Более 100 добрых посланий и мудрых фраз</p></div>
+                    <div class="about-card"><div class="about-icon">🚚</div><h3>Быстрая доставка</h3><p>Доставим за 1–3 дня по всей России</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="how-it-works">
+            <div class="container">
+                <h2>Как гадать?</h2>
+                <div class="steps">
+                    <div class="step"><div class="step-number">1</div><h3>Выбери набор</h3><p>Подбери печенье по вкусу и настроению</p></div>
+                    <div class="step"><div class="step-number">2</div><h3>Разломи печенье</h3><p>Осторожно раскрой волшебство внутри</p></div>
+                    <div class="step"><div class="step-number">3</div><h3>Прочти предсказание</h3><p>Узнай, что ждёт тебя сегодня</p></div>
+                    <div class="step"><div class="step-number">4</div><h3>Сохрани на память</h3><p>Каждое предсказание можно сохранить</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="products-preview">
+            <div class="container">
+                <h2>Наши наборы</h2>
+                <div class="products-grid" id="productsGrid"></div>
+                <div class="text-center"><button class="btn-secondary" onclick="location.href='catalog.php'">Смотреть все наборы</button></div>
+            </div>
+        </section>
+
+        <section id="reviews" class="reviews">
+            <div class="container">
+                <h2>Что говорят наши клиенты</h2>
+                <div class="reviews-grid" id="reviewsGrid"></div>
+                <div class="review-form-container">
+                    <h3>Оставить отзыв</h3>
+                    <form id="reviewForm">
+                        <div class="rating-select">
+                            <span>Ваша оценка: </span>
+                            <div class="stars" id="ratingStars">
+                                <span data-rating="1">★</span><span data-rating="2">★</span><span data-rating="3">★</span><span data-rating="4">★</span><span data-rating="5">★</span>
+                            </div>
+                            <input type="hidden" id="reviewRating" value="5">
+                        </div>
+                        <textarea id="reviewComment" placeholder="Поделитесь впечатлениями о нашем печенье..." rows="4"></textarea>
+                        <button type="submit" class="btn-primary">Отправить отзыв</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section class="gift-section">
+            <div class="container">
+                <div class="gift-box">
+                    <h2>Прекрасный подарок на любой случай</h2>
+                    <div class="gift-tags"><span>🎂 День рождения</span><span>🌷 8 Марта</span><span>💕 Свидание</span><span>🎓 Выпускной</span><span>🏢 Корпоративы</span></div>
+                    <button class="btn-primary" onclick="location.href='catalog.php'">Заказать оптом</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacts" class="contacts">
+            <div class="container">
+                <div class="contacts-grid">
+                    <div class="contacts-info">
+                        <h2>Свяжитесь с нами</h2>
+                        <p><strong>📞 Телефон:</strong> +7 (900) 000-00-00</p>
+                        <p><strong>✉️ Email:</strong> hello@fortunyashki.ru</p>
+                        <p><strong>📍 Адрес кафе:</strong> г. Зеленоградск, пешеходная улица, 15</p>
+                        <p><strong>🕐 Режим работы:</strong> Ежедневно 09:00–21:00</p>
+                        <div class="social-links"><a href="#">📷 Instagram</a><a href="#">💬 Telegram</a><a href="#">📘 VK</a></div>
+                    </div>
+                    <div class="contacts-form">
+                        <h3>Есть вопросы?</h3>
+                        <form id="contactForm">
+                            <input type="text" placeholder="Ваше имя" id="contactName">
+                            <input type="email" placeholder="Email" id="contactEmail">
+                            <textarea placeholder="Сообщение" rows="4" id="contactMessage"></textarea>
+                            <button type="submit" class="btn-primary">Отправить</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span>Фортуняшки</span>
+                    <p>Печенье с предсказаниями ручной работы</p>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">Главная</a>
+                    <a href="catalog.php">Каталог</a>
+                    <a href="#about">О нас</a>
+                    <a href="#reviews">Отзывы</a>
+                </div>
+                <div class="footer-links">
+                    <a href="#">Политика конфиденциальности</a>
+                    <a href="#">Условия доставки</a>
+                    <a href="#">Публичная оферта</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Фортуняшки. Все права защищены. «Съел печенье — поймал везение»</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

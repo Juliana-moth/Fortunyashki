@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет — Фортуняшки</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/profile.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo"><span>🍪 Фортуняшки</span></div>
+            <nav>
+                <a href="index.html">Главная</a>
+                <a href="catalog.php">Наборы</a>
+                <a href="index.html#about">О нас</a>
+                <a href="index.html#reviews">Отзывы</a>
+                <a href="index.html#contacts">Контакты</a>
+            </nav>
+            <div class="header-actions">
+                <a href="cart.html" class="cart-icon">🛒<span id="cartCount">0</span></a>
+                <a href="profile.html" class="profile-icon" id="profileLink">👤</a>
+                <button class="mobile-menu-btn">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="profile-page">
+        <div class="container">
+            <h2>Личный кабинет</h2>
+            
+            <div id="loadingContent" style="text-align: center; padding: 60px;">
+                <p>🔄 Загрузка...</p>
+            </div>
+            
+            <div id="profileContent" style="display: none;">
+                <div class="profile-card">
+                    <h3>Информация о пользователе</h3>
+                    <div class="profile-info">
+                        <p><strong>👤 Имя:</strong> <span id="profileName">-</span></p>
+                        <p><strong>📧 Email:</strong> <span id="profileEmail">-</span></p>
+                        <p><strong>📞 Телефон:</strong> <span id="profilePhone">-</span></p>
+                        <p><strong>👑 Роль:</strong> <span id="profileRole">-</span></p>
+                    </div>
+                    <button class="btn-secondary" onclick="logout()">Выйти из аккаунта</button>
+                </div>
+                
+                <h3>📦 История заказов</h3>
+                <div id="ordersList" class="orders-list"></div>
+            </div>
+            
+            <div id="notLoggedContent" style="display: none; text-align: center; padding: 60px; background: white; border-radius: 20px;">
+                <h3>🔐 Вы не авторизованы</h3>
+                <p>Пожалуйста, войдите в аккаунт</p>
+                <button class="btn-primary" onclick="showAuthModal()">Войти</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo"><span>Фортуняшки</span><p>Печенье с предсказаниями</p></div>
+                <div class="footer-links"><a href="index.html">Главная</a><a href="catalog.php">Каталог</a></div>
+            </div>
+            <div class="footer-bottom"><p>© 2026 Фортуняшки</p></div>
+        </div>
+    </footer>
+
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/profile.js"></script>
+</body>
+</html>
